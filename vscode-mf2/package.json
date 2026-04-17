@@ -1,0 +1,40 @@
+{
+  "name": "vscode-mf2",
+  "displayName": "MessageFormat 2",
+  "description": "Syntax highlighting for ICU MessageFormat 2 (MF2) messages, including messages embedded in Elixir ~M sigils.",
+  "version": "0.1.0",
+  "publisher": "elixir-localize",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<you>/mf2_editor_extensions",
+    "directory": "vscode-mf2"
+  },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "mf2",
+        "aliases": ["MessageFormat 2", "mf2"],
+        "extensions": [".mf2"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mf2",
+        "scopeName": "source.mf2",
+        "path": "./syntaxes/mf2.tmLanguage.json"
+      },
+      {
+        "scopeName": "source.mf2.elixir.injection",
+        "path": "./syntaxes/mf2-elixir-injection.tmLanguage.json",
+        "injectTo": ["source.elixir"],
+        "embeddedLanguages": {
+          "meta.embedded.block.mf2": "mf2"
+        }
+      }
+    ]
+  }
+}

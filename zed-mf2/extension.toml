@@ -1,0 +1,12 @@
+id = "mf2"
+name = "MessageFormat 2"
+description = "Syntax highlighting for ICU MessageFormat 2 (MF2) messages, including messages embedded in Elixir ~M sigils."
+version = "0.1.0"
+schema_version = 1
+authors = ["Localize contributors"]
+repository = "https://github.com/elixir-localize/localize"
+
+[grammars.mf2]
+repository = "https://github.com/elixir-localize/localize"
+commit = "main"
+path = "tree-sitter-mf2"

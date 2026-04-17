@@ -1,0 +1,172 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "MessageFormat 2",
+  "scopeName": "source.mf2",
+  "fileTypes": ["mf2"],
+  "patterns": [
+    { "include": "#declaration" },
+    { "include": "#quoted-pattern" },
+    { "include": "#placeholder" },
+    { "include": "#escape" },
+    { "include": "#text" }
+  ],
+  "repository": {
+    "declaration": {
+      "patterns": [
+        {
+          "name": "meta.declaration.input.mf2",
+          "begin": "^\\s*(\\.input)\\b",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.declaration.input.mf2" }
+          },
+          "end": "(?<=})|$",
+          "patterns": [{ "include": "#expression" }]
+        },
+        {
+          "name": "meta.declaration.local.mf2",
+          "begin": "^\\s*(\\.local)\\s+(\\$[^\\s=]+)",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.declaration.local.mf2" },
+            "2": { "name": "variable.other.mf2" }
+          },
+          "end": "(?<=})|$",
+          "patterns": [
+            { "match": "=", "name": "keyword.operator.assignment.mf2" },
+            { "include": "#expression" }
+          ]
+        },
+        {
+          "name": "meta.declaration.match.mf2",
+          "begin": "^\\s*(\\.match)\\b",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.match.mf2" }
+          },
+          "end": "$",
+          "patterns": [
+            { "match": "\\$[A-Za-z_][A-Za-z0-9_.\\-]*", "name": "variable.other.mf2" }
+          ]
+        }
+      ]
+    },
+
+    "quoted-pattern": {
+      "name": "meta.pattern.quoted.mf2",
+      "begin": "\\{\\{",
+      "end": "\\}\\}",
+      "beginCaptures": { "0": { "name": "punctuation.definition.pattern.begin.mf2" } },
+      "endCaptures":   { "0": { "name": "punctuation.definition.pattern.end.mf2" } },
+      "patterns": [
+        { "include": "#placeholder" },
+        { "include": "#escape" },
+        { "include": "#text" }
+      ]
+    },
+
+    "placeholder": {
+      "patterns": [
+        { "include": "#markup" },
+        { "include": "#expression" }
+      ]
+    },
+
+    "expression": {
+      "name": "meta.expression.mf2",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.definition.expression.begin.mf2" } },
+      "endCaptures":   { "0": { "name": "punctuation.definition.expression.end.mf2" } },
+      "patterns": [
+        { "include": "#variable" },
+        { "include": "#function" },
+        { "include": "#attribute" },
+        { "include": "#option" },
+        { "include": "#quoted-literal" },
+        { "include": "#number-literal" },
+        { "include": "#unquoted-literal" }
+      ]
+    },
+
+    "markup": {
+      "name": "meta.markup.mf2",
+      "begin": "\\{\\s*(#|/)([A-Za-z_][A-Za-z0-9_.\\-:]*)",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.markup.begin.mf2" },
+        "1": { "name": "punctuation.definition.markup.sigil.mf2" },
+        "2": { "name": "entity.name.tag.mf2" }
+      },
+      "end": "\\}",
+      "endCaptures":   { "0": { "name": "punctuation.definition.markup.end.mf2" } },
+      "patterns": [
+        { "match": "/", "name": "punctuation.definition.markup.self-closing.mf2" },
+        { "include": "#attribute" },
+        { "include": "#option" },
+        { "include": "#variable" },
+        { "include": "#quoted-literal" },
+        { "include": "#number-literal" }
+      ]
+    },
+
+    "variable": {
+      "match": "\\$([A-Za-z_][A-Za-z0-9_.\\-]*)",
+      "name": "variable.other.mf2"
+    },
+
+    "function": {
+      "match": "(:)([A-Za-z_][A-Za-z0-9_.\\-]*(?::[A-Za-z_][A-Za-z0-9_.\\-]*)?)",
+      "captures": {
+        "1": { "name": "punctuation.definition.function.mf2" },
+        "2": { "name": "entity.name.function.mf2" }
+      }
+    },
+
+    "attribute": {
+      "match": "(@)([A-Za-z_][A-Za-z0-9_.\\-]*)",
+      "captures": {
+        "1": { "name": "punctuation.definition.attribute.mf2" },
+        "2": { "name": "storage.modifier.attribute.mf2" }
+      }
+    },
+
+    "option": {
+      "match": "([A-Za-z_][A-Za-z0-9_.\\-]*)\\s*(=)",
+      "captures": {
+        "1": { "name": "variable.parameter.option.mf2" },
+        "2": { "name": "keyword.operator.assignment.option.mf2" }
+      }
+    },
+
+    "quoted-literal": {
+      "name": "string.quoted.other.mf2",
+      "begin": "\\|",
+      "end": "\\|",
+      "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.mf2" } },
+      "endCaptures":   { "0": { "name": "punctuation.definition.string.end.mf2" } },
+      "patterns": [
+        {
+          "match": "\\\\[\\\\|{}]",
+          "name": "constant.character.escape.mf2"
+        }
+      ]
+    },
+
+    "number-literal": {
+      "match": "-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?\\b",
+      "name": "constant.numeric.mf2"
+    },
+
+    "unquoted-literal": {
+      "match": "\\b[A-Za-z_][A-Za-z0-9_.\\-]*\\b",
+      "name": "string.unquoted.mf2"
+    },
+
+    "escape": {
+      "match": "\\\\[\\\\{}|]",
+      "name": "constant.character.escape.mf2"
+    },
+
+    "text": {
+      "match": "[^{}\\\\]+",
+      "name": "string.unquoted.text.mf2"
+    }
+  }
+}

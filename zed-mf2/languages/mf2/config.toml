@@ -1,0 +1,11 @@
+name = "MessageFormat 2"
+grammar = "mf2"
+path_suffixes = ["mf2"]
+line_comments = []
+brackets = [
+  { start = "{{", end = "}}", close = true, newline = true },
+  { start = "{", end = "}", close = true, newline = false },
+  { start = "|", end = "|", close = false, newline = false },
+]
+autoclose_before = "}|"
+word_characters = ["-", "_", "$", "@", ":", "."]

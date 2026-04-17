@@ -1,0 +1,14 @@
+# Append this snippet to `~/.config/helix/languages.toml`. Helix merges
+# with the built-in language list.
+
+[[language]]
+name = "mf2"
+scope = "source.mf2"
+file-types = ["mf2"]
+roots = []
+comment-token = ""  # MF2 has no comment syntax
+indent = { tab-width = 2, unit = "  " }
+
+[[grammar]]
+name = "mf2"
+source = { git = "https://github.com/<you>/mf2_editor_extensions", subpath = "tree-sitter-mf2", rev = "main" }

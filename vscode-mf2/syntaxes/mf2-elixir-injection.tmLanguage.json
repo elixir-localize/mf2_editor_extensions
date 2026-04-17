@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "source.mf2.elixir.injection",
+  "injectionSelector": "L:source.elixir",
+  "patterns": [
+    { "include": "#mf2-sigil" }
+  ],
+  "repository": {
+    "mf2-sigil": {
+      "patterns": [
+        {
+          "comment": "~M\"...\"  or  ~m\"...\"  (single-line, double-quoted)",
+          "name": "meta.embedded.block.mf2",
+          "begin": "(~[Mm])(\")",
+          "beginCaptures": {
+            "1": { "name": "entity.name.tag.sigil.elixir" },
+            "2": { "name": "punctuation.definition.string.begin.elixir" }
+          },
+          "end": "(\")([a-zA-Z]*)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.string.end.elixir" },
+            "2": { "name": "keyword.other.sigil.modifier.elixir" }
+          },
+          "contentName": "meta.embedded.block.mf2",
+          "patterns": [{ "include": "source.mf2" }]
+        },
+        {
+          "comment": "~M(...) sigil with parentheses",
+          "name": "meta.embedded.block.mf2",
+          "begin": "(~[Mm])(\\()",
+          "beginCaptures": {
+            "1": { "name": "entity.name.tag.sigil.elixir" },
+            "2": { "name": "punctuation.definition.string.begin.elixir" }
+          },
+          "end": "(\\))([a-zA-Z]*)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.string.end.elixir" },
+            "2": { "name": "keyword.other.sigil.modifier.elixir" }
+          },
+          "contentName": "meta.embedded.block.mf2",
+          "patterns": [{ "include": "source.mf2" }]
+        },
+        {
+          "comment": "~M\"\"\"...\"\"\" heredoc sigil",
+          "name": "meta.embedded.block.mf2",
+          "begin": "(~[Mm])(\"\"\")",
+          "beginCaptures": {
+            "1": { "name": "entity.name.tag.sigil.elixir" },
+            "2": { "name": "punctuation.definition.string.begin.elixir" }
+          },
+          "end": "(\"\"\")([a-zA-Z]*)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.string.end.elixir" },
+            "2": { "name": "keyword.other.sigil.modifier.elixir" }
+          },
+          "contentName": "meta.embedded.block.mf2",
+          "patterns": [{ "include": "source.mf2" }]
+        }
+      ]
+    }
+  }
+}
